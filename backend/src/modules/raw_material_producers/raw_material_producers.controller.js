@@ -114,7 +114,7 @@ async function getProfile(req, res, next) {
 // protected by the X-API-Key / X-Client-Id / X-Client-Secret headers instead.
 async function create(req, res, next) {
   console.log('Kobo submission:', req.body);
-  
+
   if (!hasValidClientHeaders(req)) {
     return denied(res);
   }

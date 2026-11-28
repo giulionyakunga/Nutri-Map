@@ -4,7 +4,7 @@
  * Creates the raw_material_producers table.
  * Column definitions mirror models/raw_material_producer.js.
  */
-
+ 
 const stringFields = [
   'first_name',
   'middle_name',

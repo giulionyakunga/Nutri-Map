@@ -350,7 +350,7 @@ async function create(data, userId) {
       if (producer) return producer;
     }
   }
-
+ 
   const payload = koboToPayload(data, userId);
   payload.attachments = await downloadKoboImages(data);
   validatePayload(payload);

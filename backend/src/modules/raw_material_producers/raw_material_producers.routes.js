@@ -32,7 +32,7 @@ router.get('/:id/profile', param('id').isInt(), validate, controller.getProfile)
 // headers checked inside controller.create (Kobo cannot send a user JWT).
 router.post('/', controller.create);
 
-router.put(
+router.put( 
   '/:id',
   authenticate,
   requireRole(...WRITE_ROLES),

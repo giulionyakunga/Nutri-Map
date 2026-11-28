@@ -260,7 +260,7 @@ module.exports = (sequelize, DataTypes) => {
     RawMaterialProducer.hasMany(models.product, {
       foreignKey: 'producer_id',
       onDelete: 'CASCADE'
-    });
+    }); 
 
     RawMaterialProducer.hasMany(models.certification, {
       foreignKey: 'producer_id',
