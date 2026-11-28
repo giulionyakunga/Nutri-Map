@@ -77,6 +77,7 @@ async function postToMyApi(submission) {
       const id = sub._id ?? sub._uuid ?? '(unknown)';
       try {
         await postToMyApi(sub);
+        console.log('sub : ', sub);
         ok++;
         console.log(`✅ ${id}`);
       } catch (err) {
