@@ -1146,6 +1146,7 @@ async function create(data, userId) {
   payload.attachments = await downloadKoboImages(data);
 
   console.log('Finished downloading Kobo attachments.');
+  console.log(payload.business_name, ' => ', payload.attachments);
 
   // -------------------------------------------------------
   // 19. Validate required fields

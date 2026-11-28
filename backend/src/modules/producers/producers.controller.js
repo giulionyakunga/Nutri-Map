@@ -154,7 +154,7 @@ async function getProfile(req, res, next) {
 }
 
 async function create(req, res, next) {
-  console.log('Kobo submission:', req.body);
+  // console.log('Kobo submission:', req.body);
   // return res.status(403).json({
   //   success: false,
   //   message: 'Access denied!'
