@@ -32,10 +32,10 @@ router.get('/image/:imageName', (req, res) => {
 
 router.post(
   '/',
-  // authenticate,
-  // requireRole(...WRITE_ROLES),
-  // validate,
-  controller.create
+  authenticate,
+  requireRole(...WRITE_ROLES),
+  validate,
+  controller.create 
 );
 
 router.put(

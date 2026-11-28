@@ -128,76 +128,9 @@ const FIELD_MAP = {
   sanitaryStatus: 'sanitary_status', dataStatus: 'data_status'
 };
 
-
-
-
-// const downloadKoboImages = async (data) => {
-//   const imageDirectory = path.resolve(process.cwd(), 'images');
-
-//   const attachments = Array.isArray(data) ? data : data?._attachments;
-//   if (!Array.isArray(attachments)) return [];
-
-//   const downloadedFiles = [];
-
-//   for (let index = 0; index < attachments.length; index++) {
-//     const att = attachments[index];
-//     if (!att || att.is_deleted === true) continue;
-
-//     // --- FIX STARTS HERE ---
-//     const baseUrl = att.download_medium_url || att.download_url;
-//     const filename = att.filename; // Use the full path, not just the basename
-//     const displayName = att.media_file_basename;
-
-//     if (!baseUrl || !filename) {
-//       console.log(`[${index}] (missing URL or filename)`);
-//       continue;
-//     }
-
-//     // Construct the valid URL with the media_file query parameter
-//     const cleanBase = baseUrl.split('?')[0];
-//     const fullUrl = `${cleanBase}?media_file=${encodeURIComponent(filename)}`;
-//     // --- FIX ENDS HERE ---
-
-//     console.log(`[${index}] Downloading: ${displayName}`);
-//     downloadedFiles.push(displayName);
-
-
-//     const destination = path.join(imageDirectory, displayName);
-
-//     try {
-//       const headers = process.env.KOBO_API_TOKEN
-//         ? { Authorization: `Token efcbe55609323fae7442cad564a90d4e57ba7f2a` }
-//         : {};
-
-//       // Fetch the CORRECTED url
-//       const response = await fetch(fullUrl, { headers });
-
-//       if (!response.ok) {
-//         const errorText = await response.text();
-//         console.log(`Response text for ${displayName}:`, errorText);
-//         console.error(`Failed to download ${displayName} from ${fullUrl}: HTTP ${response.status}: ${response.statusText}`);
-//         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-//       }
-
-//       const imageBuffer = Buffer.from(await response.arrayBuffer());
-//       await fs.writeFile(destination, imageBuffer);
-
-//       console.log(`Downloaded ${displayName} → ${destination}`);
-//     } catch (error) {
-//       console.error(`Failed to download ${displayName} from ${fullUrl}:`, error.message);
-//     }
-//   }
-
-//   return downloadedFiles;
-// };
-
-
-
-
-
 const fs = require('fs').promises;   // ← THIS is the critical fix
 
-const KOBO_API_TOKEN = 'efcbe55609323fae7442cad564a90d4e57ba7f2a';
+const KOBO_API_TOKEN = process.env.KOBO_TOKEN;
 
 const downloadKoboImages = async (data) => {
   const imageDirectory = path.resolve(process.cwd(), 'images');
