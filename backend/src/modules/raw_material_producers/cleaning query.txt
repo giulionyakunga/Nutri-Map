@@ -1,0 +1,151 @@
+
+UPDATE producers
+SET finished_product_categories = ARRAY(
+    SELECT CASE
+        WHEN item = 'unfortified_single_grain_flour'
+            THEN 'Unfortified Composite Porridge Flour (Uji)'
+
+        WHEN item = 'dried___powdered_fish_or_meat_'
+            THEN 'Dried / Powdered Fish or Meat Meals'
+
+        WHEN item = 'fortified_composite_porridge_f'
+            THEN 'Fortified Composite Porridge Flour (Uji)'
+
+        WHEN item = 'biofortified___nutrient_dense_'
+            THEN 'Biofortified / Nutrient-Dense Complementary Snacks/Biscuits (Non-ultra processed)'
+
+        WHEN item = 'other'
+            THEN 'other'
+
+        ELSE item
+    END
+    FROM unnest(finished_product_categories) AS item
+)
+WHERE finished_product_categories IS NOT NULL;
+
+
+
+
+
+
+Kobo submission: {
+  _id: 924291854,
+  'formhub/uuid': '16c4942612834e63acfb260683af5897',
+  'section1/enumerator': 'swaumu_hassan',
+  'section1/survey_datetime': '2026-11-28T14:15:00+03:00',
+  'section1/enterprise': 'TZ Fish Supplies Ltd',
+  'section1/region': 'mwanza',
+  'section1/district': 'sengerema',
+  'section1/Ward': 'CHATO',
+  'section1/Street_Village': 'Chato Village',
+  'section1/gps': '-6.779717 39.2402 -2.000000238418579 12.98799991607666',
+  'section1/role': 'producer',
+  'section1/ownership': 'other',
+  'section1/Specify_other_form_of_ownership': 'Family business',
+  'section1/status': 'option_1',
+  'section1/registration': 'brela_lga tbs_zfda_sector_board sido other',
+  'section1/Specify_other_regist_tion_Certification': 'Applied SIDO',
+  'section1/permanent_male': '7',
+  'section1/permanent_female': '6',
+  'section1/casual_male': '5',
+  'section1/casual_female': '6',
+  'section1/total_workforce': '24',
+  'section2/value_chains': 'fruits vegetables fish ofsp other',
+  'section2/Specify_of_target_value_chains_covered': 'Mushroom',
+  'section2/raw_source': 'option_1 option_2',
+  'section2/peak_months': 'JANUARY, FEBRUARY',
+  'section2/low_months': 'June, July, August',
+  'section2/production_inputs': 'option_1 option_3 option_4',
+  'section2/Specify_other_key_in_used_for_production': 'Water irrigation',
+  'section2/processing_inputs': 'option_1 option_2 option_4',
+  'section2/loss_percent': '12.5',
+  'section2/loss_causes': 'option_1 option_2 option_4 option_5',
+  'section3/area_flock_fleet': '700',
+  'section3/average_output': '4000',
+  'section3/Please_provide_notes_animals_acre_etc': 'Kilogram',
+  'section3/Do_you_process_value_addition': 'yes',
+  'section3/products': 'dried purees powders',
+  'section3/_13_Who_Are_You_Targeting_to_P': 'infants___young_children__6_23 school_age_children___adolesce pregnant___lactating_women___n food_processors___aggregators_ institutions___ngos___governme export___regional_markets other__specify',
+  'section3/Specify_other_target_of_your_produce': 'Watoto wa shule',
+  'section4/sales_channels': 'option_1 option_2 option_3 option_5 option_6',
+  'section4/sales_locations': 'Mtaani',
+  'section4/bottleneck': 'option_2',
+  __version__: 'vtMnVBtF3bZgMTsU38NoNP',
+  'meta/instanceID': 'uuid:b30f5c5a-03a0-4786-b48f-878814cf9036',
+  _xform_id_string: 'aoDcHvVBogonqVuqwvpyFS',
+  _uuid: 'b30f5c5a-03a0-4786-b48f-878814cf9036',
+  'meta/rootUuid': 'uuid:b30f5c5a-03a0-4786-b48f-878814cf9036',
+  _attachments: [],
+  _status: 'submitted_via_web',
+  _geolocation: [ -6.779717, 39.2402 ],
+  _submission_time: '2026-11-28T12:21:35',
+  _validation_status: {},
+  _submitted_by: null
+}
+req.headers: {
+  host: 'firstfoodtanzania.co.tz',
+  'x-real-ip': '52.91.97.18',
+  'x-forwarded-for': '52.91.97.18',
+  'x-forwarded-proto': 'https',
+  connection: 'close',
+  'content-length': '2551',
+  'sentry-trace': '9ef572712248403591a72e890633410c-abfe30d554ab5e93-0',
+  baggage: 'sentry-trace_id=9ef572712248403591a72e890633410c,sentry-sample_rand=0.078686,sentry-environment=production,sentry-public_key=98f2dfaf7b644f2e8f4d22532028ccac,sentry-transaction=/api/v2/assets/%7Buid_asset%7D/hooks/%7Buid_hook%7D/logs/%7Buid_log%7D/retry/,sentry-sample_rate=0.01,sentry-sampled=false',
+  'user-agent': 'KoboToolbox external service #hNZoq5RzhSMCgS5LY3dJsV',
+  'accept-encoding': 'gzip, deflate',
+  accept: '*/*',
+  'content-type': 'application/json',
+  authorization: 'Basic a29ib19pbnRlZ3JhdGlvbjpLbHM1aGZkRzhqRmhoMFk5TDNu'
+}
+
+Creating raw material producer from Kobo submission: 924291854
+payload :  {
+  created_by: null,
+  source: 'kobotoolbox',
+  business_name: 'TZ Fish Supplies Ltd',
+  region: 'Mwanza',
+  district: 'Sengerema',
+  ward: 'Chato',
+  street: 'Chato Village',
+  entity_type: 'producer',
+  ownership_type: 'other',
+  ownership_type_other: 'Family business',
+  operational_status: 'option_1',
+  registration_type: [ 'brela_lga', 'tbs_zfda_sector_board', 'sido', 'other' ],
+  registration_type_other: 'Applied SIDO',
+  permanent_male_employees: 7,
+  permanent_female_employees: 6,
+  casual_male_employees: 5,
+  casual_female_employees: 6,
+  number_of_employees: 24,
+  target_value_chains: [ 'fruits', 'vegetables', 'fish', 'ofsp', 'other' ],
+  target_value_chains_other: 'Mushroom',
+  raw_produce_sourcing: [ 'option_1', 'option_2' ],
+  peak_months: [ 'January', 'February' ],
+  shortage_months: [ 'June', 'July', 'August' ],
+  production_inputs: [ 'option_1', 'option_3', 'option_4' ],
+  production_inputs_other: 'Water irrigation',
+  processing_inputs: [ 'option_1', 'option_2', 'option_4' ],
+  percent_lost_or_spoiled: 12.5,
+  main_causes_of_loss: [ 'option_1', 'option_2', 'option_4', 'option_5' ],
+  farm_flock_fleet_size: 700,
+  average_output_per_season: 4000,
+  average_output_per_season_unit: 'Kilogram',
+  value_addition: 'yes',
+  products_made: [ 'dried', 'purees', 'powders' ],
+  target_consumers: [
+    'infants___young_children__6_23',
+    'school_age_children___adolesce',
+    'pregnant___lactating_women___n',
+    'food_processors___aggregators_',
+    'institutions___ngos___governme',
+    'export___regional_markets',
+    'other__specify'
+  ],
+  target_consumers_other: 'Watoto wa shule',
+  sales_channels: [ 'option_1', 'option_2', 'option_3', 'option_5', 'option_6' ],
+  sales_location: 'Mtaani',
+  latitude: -6.779717,
+  longitude: 39.2402
+}
+Downloaded 0/0 attachments
