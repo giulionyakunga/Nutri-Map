@@ -352,6 +352,7 @@ async function create(data, userId) {
   }
  
   const payload = koboToPayload(data, userId);
+  Console.log('payload : ', payload)
   payload.attachments = await downloadKoboImages(data);
   validatePayload(payload);
 
