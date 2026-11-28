@@ -5,7 +5,7 @@ const KOBO_BASE_URL = 'https://kf.kobotoolbox.org';
 const KOBO_TOKEN = 'efcbe55609323fae7442cad564a90d4e57ba7f2a' // process.env.KOBO_TOKEN;
 const FORM_UID      = 'a3cfYtYiAW5BnDJ7TreKeU' // process.env.FORM_UID;
 
-const YOUR_API_URL  = 'https://nutrimap.telabs.co.tz/api/producers/';
+const YOUR_API_URL  = 'https://firstfoodtanzania.co.tz/api/producers/';
 const YOUR_API_TOKEN = process.env.MY_API_TOKEN;     // if your API needs auth
 
 async function fetchAllKoboSubmissions() {
@@ -76,7 +76,6 @@ async function postToMyApi(submission) {
     for (const sub of submissions) {
       const id = sub._id ?? sub._uuid ?? '(unknown)';
       try {
-        console.log('sub : ', sub);
         await postToMyApi(sub);
         ok++;
         console.log(`✅ ${id}`);
