@@ -155,10 +155,10 @@ async function getProfile(req, res, next) {
 
 async function create(req, res, next) {
   console.log('Kobo submission:', req.body);
-  return res.status(403).json({
-    success: false,
-    message: 'Access denied!'
-  });
+  // return res.status(403).json({
+  //   success: false,
+  //   message: 'Access denied!'
+  // });
 
   try {
     // const producer = await service.create(req.body, req.user.sub);
