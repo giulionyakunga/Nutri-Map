@@ -234,6 +234,9 @@ function koboToPayload(data, userId) {
 
   // ---- Section 1: enterprise profile ----
   text('business_name', 'section1/enterprise');
+  text('chair_person_name', 'section1/Name_of_Chairperson');
+  text('secretary_name', 'section1/Name_of_secretary');
+  text('treasury_name', 'section1/Name_of_treasury');
   text('region', 'section1/region');
   text('district', 'section1/district');
   text('ward', 'section1/Ward');
@@ -250,6 +253,7 @@ function koboToPayload(data, userId) {
   text('ownership_type', 'section1/ownership');
   text('ownership_type_other', 'section1/Specify_other_form_of_ownership');
   text('operational_status', 'section1/status');
+  text('operational_status_other', 'section1/Specify_other_status');
 
   array('registration_type', 'section1/registration');
   text('registration_type_other', 'section1/Specify_other_regist_tion_Certification');
@@ -263,23 +267,40 @@ function koboToPayload(data, userId) {
   // ---- Section 2: value chains, sourcing, seasonality, losses ----
   array('target_value_chains', 'section2/value_chains');
   text('target_value_chains_other', 'section2/Specify_of_target_value_chains_covered');
+  array('milk_production_system', 'section2/milk_system');
+  text('milk_production_system_other', 'section2/Specify_other_type_o_lk_production_system');
   array('raw_produce_sourcing', 'section2/raw_source');
-  months('peak_months', 'section2/peak_months');
-  months('shortage_months', 'section2/low_months');
+  text('raw_produce_sourcing_other', 'section2/Specify_other_raw_produce_source');
+  months('peak_months', 'section2/_8_Peak_supply_months');
+  months('shortage_months', 'section2/Low_supply_Price_spike_months');
   array('production_inputs', 'section2/production_inputs');
   text('production_inputs_other', 'section2/Specify_other_key_in_used_for_production');
   array('processing_inputs', 'section2/processing_inputs');
+  text('processing_inputs_other', 'section2/Specify_other_key_in_used_for_processing');
   number('percent_lost_or_spoiled', 'section2/loss_percent');
   array('main_causes_of_loss', 'section2/loss_causes');
+  text('main_causes_of_loss_other', 'section2/Other_causes_of_loss_or_spoilage');
 
   // ---- Section 3: production and value addition ----
   number('farm_flock_fleet_size', 'section3/area_flock_fleet');
+  text('farm_flock_fleet_size_unit', 'section3/area_flock_fleet_unit');
+  text('farm_flock_fleet_size_unit_other', 'section3/Specify_other_unit');
+
   number('average_output_per_season', 'section3/average_output');
-  // ASSUMPTION: "Please provide notes (animals, acre, etc)" holds a unit such as "Kilogram".
-  // Mapped to the output unit; switch to farm_flock_fleet_size_unit if it describes the size instead.
-  text('average_output_per_season_unit', 'section3/Please_provide_notes_animals_acre_etc');
+  text('average_output_per_season_unit', 'section3/average_output_unit');
+  text('average_output_per_season_unit_other', 'section3/Specify_other_unit_001');
+  text('remarks_on_average_output_per_season', 'section3/Please_provide_notes_animals_acre_etc');
+
+  number('harvest_cycles_per_year', 'section3/cycles_year');
+  text('remarks_on_cycles_per_year', 'section3/Remarks_on_cycles_year');
+
   text('value_addition', 'section3/Do_you_process_value_addition');
+  number('processing_capacity', 'section3/installed_capacity');
+  text('processing_capacity_unit', 'section3/installed_capacity_unit');
+  text('processing_capacity_unit_other', 'section3/Specify_other_unit_of_measurement');
+
   array('products_made', 'section3/products');
+  text('products_made_other', 'section3/other_products');
   array('target_consumers', 'section3/_13_Who_Are_You_Targeting_to_P');
   text('target_consumers_other', 'section3/Specify_other_target_of_your_produce');
 
@@ -287,10 +308,26 @@ function koboToPayload(data, userId) {
   array('sales_channels', 'section4/sales_channels');
   // The model attribute is currently declared as 'sales_location ' (trailing space) - fix it there.
   text('sales_location', 'section4/sales_locations');
+  array('top_bottleneck_to_scaling', 'section4/_16_Top_bottlenecks_ling_supply_or_sales');
+  text('top_bottleneck_to_scaling_other', 'section4/Specify_other_top_bottleneck');
+  text('general_remarks', 'section4/General_notes_remar_espondent_enumerator');
+
+  // ---- Contact person (nested group) ----
+  text('contact_person', 'section4/group_va9ka28/Name_of_a_contact_person');
+  text('position', 'section4/group_va9ka28/Position_of_a_contact_person_person');
+  text('phone', 'section4/group_va9ka28/Phone_number');
+  text('email', 'section4/group_va9ka28/E_mail_address');
 
   // ---- GPS ----
   let latitude;
   let longitude;
+  let altitude;
+  let accuracy;
+
+  // "lat lon altitude accuracy" - altitude and accuracy only exist in this string
+  const gpsParts = raw('section1/gps') ? String(raw('section1/gps')).trim().split(/\s+/) : [];
+  altitude = toNumber(gpsParts[2]);
+  accuracy = toNumber(gpsParts[3]);
 
   if (Array.isArray(data?._geolocation)) {
     latitude = toNumber(data._geolocation[0]);
@@ -299,16 +336,14 @@ function koboToPayload(data, userId) {
 
   // "lat lon altitude accuracy"
   if (latitude === undefined || longitude === undefined) {
-    const gps = raw('section1/gps');
-    if (gps) {
-      const parts = String(gps).trim().split(/\s+/);
-      latitude = toNumber(parts[0]);
-      longitude = toNumber(parts[1]);
-    }
+    latitude = toNumber(gpsParts[0]);
+    longitude = toNumber(gpsParts[1]);
   }
 
   set('latitude', latitude);
   set('longitude', longitude);
+  set('altitude', altitude);
+  set('accuracy', accuracy);
 
   return payload;
 }
@@ -352,12 +387,19 @@ async function create(data, userId) {
   }
  
   const payload = koboToPayload(data, userId);
-  console.log('payload : ', payload)
 
-  
-  payload.attachments = await downloadKoboImages(data);
+  // Reject bad submissions before spending time on image downloads.
   validatePayload(payload);
 
+  // 1. Download the images first ...
+  payload.attachments = await downloadKoboImages(data);
+
+  // 2. ... print them ...
+  console.log('Finished downloading Kobo attachments.');
+  console.log(payload.business_name, ' => ', payload.attachments);
+  console.log('payload : ', payload);
+
+  // 3. ... and only then create the raw_material_producer.
   return db.sequelize.transaction(async (transaction) => {
     const producer = await Model().create(payload, { transaction });
 
@@ -379,6 +421,13 @@ async function create(data, userId) {
 // -------------------------------------------------------
 
 const UPDATABLE_COLUMNS = [
+  'chair_person_name', 'secretary_name', 'treasury_name', 'position',
+  'altitude', 'accuracy', 'operational_status_other',
+  'milk_production_system', 'milk_production_system_other',
+  'processing_inputs_other', 'main_causes_of_loss_other',
+  'remarks_on_average_output_per_season', 'processing_capacity_unit', 'processing_capacity_unit_other',
+  'products_made_other', 'top_bottleneck_to_scaling', 'top_bottleneck_to_scaling_other',
+  'general_remarks', 'attachments',
   'first_name', 'middle_name', 'last_name', 'business_owner', 'business_owner_email',
   'organization_type', 'organization_type2', 'business_name', 'tin', 'contact_person',
   'phone', 'email', 'region', 'district', 'ward', 'street', 'latitude', 'longitude',
