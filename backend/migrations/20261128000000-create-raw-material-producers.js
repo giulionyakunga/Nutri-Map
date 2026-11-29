@@ -134,12 +134,12 @@ module.exports = {
       latitude: { type: Sequelize.DOUBLE, allowNull: false },
       longitude: { type: Sequelize.DOUBLE, allowNull: false },
       altitude: {
-        type: DataTypes.DOUBLE,
+        type: Sequelize.DOUBLE,
         allowNull: true,
       },
 
       accuracy: {
-        type: DataTypes.DOUBLE,
+        type: Sequelize.DOUBLE,
         allowNull: true,
       },
       location: { type: Sequelize.GEOMETRY('POINT', 4326), allowNull: true },
