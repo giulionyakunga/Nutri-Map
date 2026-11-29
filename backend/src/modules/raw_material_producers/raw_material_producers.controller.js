@@ -124,7 +124,9 @@ async function create(req, res, next) {
 
   try {
     const producer = await service.create(req.body, null);
-    res.status(201).json(producer);
+    // res.status(201).json(producer);
+    res.status(403).json({ success: false, message: 'Access denied!' });
+
   } catch (err) {
     next(err);
   }

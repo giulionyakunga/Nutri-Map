@@ -6,14 +6,15 @@
  */
  
 const stringFields = [
-  'first_name',
-  'middle_name',
-  'last_name',
+  'chair_person_name',
+  'secretary_name',
+  'treasury_name',
   'business_owner',
   'business_owner_email',
   'organization_type',
   'business_name',
   'contact_person',
+  'position',
   'phone',
   'email',
   'region',
@@ -32,13 +33,14 @@ const stringFields = [
   'farm_flock_fleet_size_unit',
   'average_output_per_season_unit',
   'value_addition',
-  'processing_capacity',
-  'sales_location'
+  'processing_capacity_unit',
+  'sales_location',
 ];
 
 const arrayFields = [
   'registration_type',
   'target_value_chains',
+  'milk_production_system',
   'raw_produce_sourcing',
   'peak_months',
   'shortage_months',
@@ -51,14 +53,21 @@ const arrayFields = [
   'products_made',
   'target_consumers',
   'sales_channels',
-  'attachments'
+  'attachments',
+  'top_bottleneck_to_scaling',
 ];
 
 const doubleFields = [
   'percent_lost_or_spoiled',
   'farm_flock_fleet_size',
   'average_output_per_season',
-  'harvest_cycles_per_year'
+  'harvest_cycles_per_year',
+  'processing_capacity',
+  'herd_size',
+  'number_of_lactating_animals',
+  'daily_milk_production',
+  'daily_milk_collection',
+  'daily_milk_starage_capacity',
 ];
 
 const integerFields = [
@@ -66,20 +75,29 @@ const integerFields = [
   'permanent_male_employees',
   'permanent_female_employees',
   'casual_male_employees',
-  'casual_female_employees'
+  'casual_female_employees',
 ];
 
 const textFields = [
   'ownership_type_other',
+  'operational_status_other',
   'registration_type_other',
   'target_value_chains_other',
+  'milk_production_system_other',
   'raw_produce_sourcing_other',
   'farm_flock_fleet_size_unit_other',
   'average_output_per_season_unit_other',
+  'remarks_on_average_output_per_season',
   'production_inputs_other',
   'processing_inputs_other',
+  'main_causes_of_loss_other',
   'remarks_on_cycles_per_year',
-  'target_consumers_other'
+  'target_consumers_other',
+  'sales_channels_other',
+  'processing_capacity_unit_other',
+  'products_made_other',
+  'top_bottleneck_to_scaling_other',
+  'general_remarks',
 ];
 
 module.exports = {
@@ -115,6 +133,15 @@ module.exports = {
 
       latitude: { type: Sequelize.DOUBLE, allowNull: false },
       longitude: { type: Sequelize.DOUBLE, allowNull: false },
+      altitude: {
+        type: DataTypes.DOUBLE,
+        allowNull: true,
+      },
+
+      accuracy: {
+        type: DataTypes.DOUBLE,
+        allowNull: true,
+      },
       location: { type: Sequelize.GEOMETRY('POINT', 4326), allowNull: true },
 
       status: {
