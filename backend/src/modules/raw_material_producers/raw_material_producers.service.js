@@ -412,6 +412,10 @@ async function create(data, userId) {
       { transaction }
     );
 
+    if(producer) {
+      console.log('Raw material producer was created successfully');
+    }
+
     return producer;
   });
 }
