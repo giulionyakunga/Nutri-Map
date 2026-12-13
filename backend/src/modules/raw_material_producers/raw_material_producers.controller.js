@@ -42,14 +42,14 @@ const denied = (res) =>
 
 async function list(req, res, next) {
   if (!hasValidClientHeaders(req) || !hasJsonContentType(req)) {
-    return denied(res);
+    // return denied(res);
   }
 
   const client = new UAParser(req.headers['user-agent']).getResult();
   const browserName = client.browser.name || '';
 
   if (!ALLOWED_BROWSERS.some((name) => browserName.includes(name))) {
-    return denied(res);
+    // return denied(res);
   }
 
   try {

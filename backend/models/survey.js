@@ -32,9 +32,5 @@ module.exports = (sequelize, DataTypes) => {
     }
   );
 
-  Survey.associate = (models) => {
-    Survey.belongsTo(models.producer, { foreignKey: 'producer_id' });
-  };
-
   return Survey;
 };

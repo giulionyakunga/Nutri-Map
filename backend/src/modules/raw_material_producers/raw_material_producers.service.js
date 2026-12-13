@@ -52,13 +52,21 @@ function buildWhere(filters = {}) {
 }
 
 async function list({ page, limit, offset, filters }) {
-  const { rows, count } = await Model().findAndCountAll({
-    where: buildWhere(filters),
-    limit,
-    offset,
+  // const { rows, count } = await Model().findAndCountAll({
+  //   where: buildWhere(filters),
+  //   limit,
+  //   offset,
+  //   order: [['created_at', 'DESC']]
+  // });
+
+  const producers = await Model().findAll({
+    // where: buildWhere(filters),
+    // limit,
+    // offset,
     order: [['created_at', 'DESC']]
   });
-  return buildPaginatedResponse(rows, count, page, limit);
+
+  return buildPaginatedResponse(producers, producers.length, page, limit);  
 }
 
 async function listAsGeoJson(filters) {
@@ -351,7 +359,12 @@ function koboToPayload(data, userId) {
 function validatePayload(payload) {
   const errors = [];
 
-  if (!payload.business_name) errors.push('Business name is missing');
+  console.log('payload.business_name : ', payload.business_name);
+  console.log('payload.contact_person : ', payload.contact_person);
+
+  if (!payload.business_name) {
+    if (!payload.contact_person) errors.push('Business name is missing');
+  }
   if (!payload.region) errors.push('Region is missing');
   if (!payload.district) errors.push('District is missing');
   if (!payload.ward) errors.push('Ward is missing');
@@ -390,6 +403,10 @@ async function create(data, userId) {
 
   // Reject bad submissions before spending time on image downloads.
   validatePayload(payload);
+
+  if (!payload.business_name) {
+    payload.business_name = payload.contact_person + ' - No business name';
+  } 
 
   // 1. Download the images first ...
   payload.attachments = await downloadKoboImages(data);

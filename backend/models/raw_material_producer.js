@@ -295,10 +295,6 @@ module.exports = (sequelize, DataTypes) => {
       onDelete: 'CASCADE'
     });
 
-    RawMaterialProducer.hasMany(models.survey, {
-      foreignKey: 'producer_id',
-      onDelete: 'CASCADE'
-    });
   };
 
   return RawMaterialProducer;
